@@ -1,6 +1,5 @@
 #include "../../Includes/Model/plan.h"
 
-#include </usr/include/GL/glu.h>
 #include <limits>
 #include <iostream>
 

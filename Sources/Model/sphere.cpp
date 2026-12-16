@@ -24,14 +24,17 @@ void Sphere::ReadFromFile(FILE *ft)
     double wz_loaded = 0;
 
 
+    int num_loaded = -1;
     if(fscanf(ft,"%d\t%d\t%lf\t%lf\t%lf\t%lf\t%lf\t%lf\t%lf\t%lf\t%lf\t%lf\t%lf\t%lf\t%lf\t%lf\t%d\t%d\n",
-             &b,&sp_loaded,&r_loaded,
+             &num_loaded,&sp_loaded,&r_loaded,
              &x_loaded,&y_loaded,&z_loaded,
              &q0,&q1,&q2,&q3,
              &vx_loaded,&vy_loaded,&vz_loaded,
              &wx_loaded,&wy_loaded,&wz_loaded,
                &b,&b1) != 18) printf("Sphere : fscanf Error");
 
+    if (num < 0)
+        num = num_loaded;
     sp.push_back(sp_loaded);
     r.push_back(r_loaded);
     x.push_back(x_loaded);
@@ -87,7 +90,8 @@ bool Sphere::readFromStream(std::istream& in) {
     if (!std::getline(in, line)) return false;
 
     std::istringstream iss(line);
-    if (!(iss >> b >> sp_loaded >> r_loaded
+    int num_loaded = -1;
+    if (!(iss >> num_loaded >> sp_loaded >> r_loaded
           >> x_loaded >> y_loaded >> z_loaded
           >> q0 >> q1 >> q2 >> q3
           >> vx_loaded >> vy_loaded >> vz_loaded
@@ -97,6 +101,8 @@ bool Sphere::readFromStream(std::istream& in) {
         return false;
     }
 
+    if (num < 0)
+        num = num_loaded;
     sp.push_back(sp_loaded);
     r.push_back(r_loaded);
     x.push_back(x_loaded); y.push_back(y_loaded); z.push_back(z_loaded);
