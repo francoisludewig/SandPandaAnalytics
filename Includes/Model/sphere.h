@@ -13,6 +13,9 @@ public:
     void ReadFromFile(FILE *ft);
     bool readFromStream(std::istream& in);
     [[nodiscard]] double getRadius() const {return r[0];}
+    // N° SandPanda de la sphère (1re colonne de grain_<n>.txt), utilisé par les fichiers de contacts
+    [[nodiscard]] int getNum() const {return num;}
+    [[nodiscard]] int frameCount() const {return static_cast<int>(z.size());}
     [[nodiscard]] double get_z_at(int i) const {return z[i];}
     [[nodiscard]] double get_x_at(int i) const {return x[i];}
     [[nodiscard]] double get_y_at(int i) const {return y[i];}
@@ -27,6 +30,7 @@ private:
     std::vector<double> vx{},vy{},vz{};
     std::vector<double> wx{},wy{},wz{};
     std::vector<int> sp{};
+    int num{-1};
     std::vector<double> r{};
     bool bd;
     //static StripeOnSphere sos;

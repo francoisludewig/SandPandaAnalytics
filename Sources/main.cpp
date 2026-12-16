@@ -2,6 +2,8 @@
 #include "../Includes/Energy/EnergyCalculator.h"
 #include "../Includes/PackingFraction/PackingFractionProfileCalculator.h"
 #include "../Includes/Convection/ConvectionCalculator.h"
+#include "../Includes/Contact/ContactReader.h"
+#include "../Includes/Contact/ContactAnalyzer.h"
 #include "../Includes/Repository/containerrepository.h"
 #include "../Includes/Repository/sphererepository.h"
 
@@ -14,8 +16,22 @@ int main(int argc,char **argv){
 	if(opt.Management(argv,argc) == 0)
 		return 0;
 
+	// Conversion des fichiers de contacts uniquement
+	if(opt.convertContacts[0] != '\0') {
+		ContactReader::convertAll(opt.directory, opt.convertContacts);
+		return 0;
+	}
+
 	sphr.load(opt.directory);
 	ctr.load(opt.directory);
+
+	// Analyse des contacts (sur demande : -contacts ou -only-contacts)
+	if(opt.contacts) {
+		ContactAnalyzer contact_analyzer(ctr, sphr, opt, opt.directory);
+		contact_analyzer.run();
+		if(opt.onlyContacts)
+			return 0;
+	}
 
 	PackingFractionProfileCalculator pfpc(ctr);
 	pfpc.computePackingFractionProfile(sphr);

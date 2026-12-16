@@ -6,6 +6,7 @@
 #include <string>
 #include <vector>
 #include <limits>
+#include <algorithm>
 
 ContainerRepository::ContainerRepository() {}
 
@@ -95,4 +96,16 @@ std::tuple<double, double, double> ContainerRepository::getBoxData() const {
     }
 
     return {minzBox, maxzBox, (maxxBox-minxBox)*(maxyBox-minyBox)};
+}
+
+std::array<double, 6> ContainerRepository::getBoxExtents() const {
+    std::array<double, 6> e {1000, -1000, 1000, -1000, 1000, -1000};
+    for (const auto& plan : plans) {
+        auto [minx, miny, minz] = plan.getMin();
+        auto [maxx, maxy, maxz] = plan.getMax();
+        e[0] = std::min({e[0], minx, maxx}); e[1] = std::max({e[1], minx, maxx});
+        e[2] = std::min({e[2], miny, maxy}); e[3] = std::max({e[3], miny, maxy});
+        e[4] = std::min({e[4], minz, maxz}); e[5] = std::max({e[5], minz, maxz});
+    }
+    return e;
 }
