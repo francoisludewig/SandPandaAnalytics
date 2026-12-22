@@ -22,6 +22,8 @@ set(SOURCES_FILES
 
         Sources/main.cpp
         Sources/Convection/ConvectionCalculator.cpp
+        Sources/Contact/ContactReader.cpp
+        Sources/Contact/ContactAnalyzer.cpp
 )
 
 set(INCLUDES_FILES
@@ -42,6 +44,8 @@ set(INCLUDES_FILES
         Includes/PackingFraction/PackingFractionProfileCalculator.h
         Includes/Energy/EnergyCalculator.h
         Includes/Convection/ConvectionCalculator.h
+        Includes/Contact/ContactReader.h
+        Includes/Contact/ContactAnalyzer.h
 )
 
 set(SandPandaAnalytics_FILES
