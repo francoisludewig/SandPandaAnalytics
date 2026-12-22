@@ -1,30 +1,31 @@
 # SandPandaAnalytics
 
-**SandPandaAnalytics** est l'outil de post-traitement des simulations
-[SandPanda](https://github.com/francoisludewig/SandPanda). Il lit tous les enregistrements d'une
-simulation et calcule les grandeurs utiles à l'étude des empilements : profil de compacité, compacité
-moyenne, énergies, déplacements des grains pour l'étude de la convection.
+*[Version française](README.fr.md)*
 
-C'est un programme en ligne de commande, adapté au traitement par lots, par exemple sur un serveur de
-calcul après chaque simulation.
+**SandPandaAnalytics** is the post-processing tool for [SandPanda](https://github.com/francoisludewig/SandPanda)
+simulations. It reads all the records of a simulation and computes the quantities used to study
+packings: packing fraction profile, mean packing fraction, energies, grain displacements for the study
+of convection.
 
-> SandPandaAnalytics fait partie d'une suite de cinq logiciels (voir [L'écosystème SandPanda](#lécosystème-sandpanda)).
-> Les définitions et formats de fichiers sont dans l'annexe [docs/TECHNIQUE.md](docs/TECHNIQUE.md).
+It is a command-line program, suited to batch processing, for example on a compute server after each
+simulation.
 
-## Fonctionnalités
+> SandPandaAnalytics is part of a suite of five programs (see [The SandPanda ecosystem](#the-sandpanda-ecosystem)).
+> Definitions and file formats are in the appendix [docs/TECHNICAL.md](docs/TECHNICAL.md).
 
-- **Profil de compacité** φ(z) pour chaque enregistrement, calculé exactement par sections de sphères.
-- **Compacité de l'empilement** pour chaque enregistrement : médiane du profil sans les bords (les
-  10 % du bas et du haut sont écartés).
-- **Énergies** pour chaque enregistrement : énergie potentielle et énergies cinétiques de translation
-  et de rotation.
-- **Données de convection** : déplacement vertical de chaque grain entre deux enregistrements, avec sa
-  position radiale.
-- **Containers** : cône ou cylindre, ou boîte formée de plans.
+## Features
 
-## Compilation
+- **Packing fraction profile** φ(z) for each record, computed exactly from sphere cross-sections.
+- **Packing fraction of the packing** for each record: median of the profile without its edges (the
+  bottom and top 10 % are discarded).
+- **Energies** for each record: potential energy and translational and rotational kinetic energies.
+- **Convection data**: vertical displacement of each grain between two records, with its radial
+  position.
+- **Containers**: cone or cylinder, or box made of planes.
 
-Prérequis : un compilateur C++20, CMake ≥ 3.5, OpenMP.
+## Building
+
+Requirements: a C++20 compiler, CMake ≥ 3.5, OpenMP.
 
 ```bash
 git clone https://github.com/francoisludewig/SandPandaAnalytics.git
@@ -32,57 +33,57 @@ cd SandPandaAnalytics
 mkdir build && cd build
 cmake -DCMAKE_BUILD_TYPE=Release ..
 make -j
-make install        # installe SandPandaAnalytics dans ~/.local/bin
+make install        # installs SandPandaAnalytics in ~/.local/bin
 ```
 
-## Utilisation
+## Usage
 
 ```bash
-SandPandaAnalytics -d /chemin/vers/simulation/
+SandPandaAnalytics -d /path/to/simulation/
 ```
 
-Le programme lit `Out/grain_<n>.txt` et `Out/container_<n>.txt`, puis écrit dans le dossier de la
-simulation :
+The program reads `Out/grain_<n>.txt` and `Out/container_<n>.txt`, then writes into the simulation
+directory:
 
-| Dossier | Fichiers |
+| Directory | Files |
 |---|---|
-| `PackingFraction/` | `profile_<n>.txt` (φ(z) par enregistrement), `packing_fraction.txt` (compacité par enregistrement) |
+| `PackingFraction/` | `profile_<n>.txt` (φ(z) per record), `packing_fraction.txt` (packing fraction per record) |
 | `Energy/` | `energy.txt` |
 | `ConvectionData/` | `convection_data.txt` |
 
-Les fichiers sont des colonnes séparées par des tabulations, lisibles directement par gnuplot ou Python.
+The files are tab-separated columns, directly readable by gnuplot or Python.
 
-## L'écosystème SandPanda
+## The SandPanda ecosystem
 
 ```mermaid
 flowchart LR
-    D["SandPandaDesign<br/>conception du dispositif"] -->|"Export/"| S["SandPanda<br/>simulation DEM"]
-    Q["SandPandaScheduler<br/>file d'attente"] -->|lance| S
+    D["SandPandaDesign<br/>setup design"] -->|"Export/"| S["SandPanda<br/>DEM simulation"]
+    Q["SandPandaScheduler<br/>job queue"] -->|starts| S
     S -->|"Out/"| V["SandPandaViewer<br/>visualisation"]
-    S -->|"Out/"| A["SandPandaAnalytics<br/>post-traitement"]
+    S -->|"Out/"| A["SandPandaAnalytics<br/>post-processing"]
     S -->|"Start_stop/"| D
 ```
 
-| Logiciel | Rôle |
+| Program | Role |
 |---|---|
-| [SandPandaDesign](https://github.com/francoisludewig/SandPandaDesign) | Interface graphique : construction du container, des grains et choix des paramètres |
-| [SandPanda](https://github.com/francoisludewig/SandPanda) | Moteur de simulation DEM |
-| [SandPandaScheduler](https://github.com/francoisludewig/SandPandaScheduler) | File d'attente de simulations sur un serveur de calcul |
-| [SandPandaViewer](https://github.com/francoisludewig/SandPandaViewer) | Visualisation 3D, export d'images et de vidéos |
-| **SandPandaAnalytics** | Post-traitement |
+| [SandPandaDesign](https://github.com/francoisludewig/SandPandaDesign) | Graphical interface: builds the container and the grains, sets the parameters |
+| [SandPanda](https://github.com/francoisludewig/SandPanda) | DEM simulation engine |
+| [SandPandaScheduler](https://github.com/francoisludewig/SandPandaScheduler) | Job queue for simulations on a compute server |
+| [SandPandaViewer](https://github.com/francoisludewig/SandPandaViewer) | 3D visualisation, image and video export |
+| **SandPandaAnalytics** | Post-processing |
 
-## Développements en cours
+## Work in progress
 
-- Analyse des forces de contact : contraintes par tranche en fonction de la profondeur (entre les grains
-  et sur la paroi), effet Janssen et son inverse, masse apparente, coordinence, anisotropies,
-  distribution des forces, scripts gnuplot —
+- Analysis of contact forces: stresses per slice as a function of depth (between grains and on the
+  wall), Janssen effect and its reverse, apparent mass, coordination number, anisotropies, force
+  distribution, gnuplot scripts —
   [PR #1](https://github.com/francoisludewig/SandPandaAnalytics/pull/1).
 
-## Auteur
+## Author
 
 François Ludewig.
 
 ## Licence
 
-Aucune licence n'est encore définie pour ce dépôt. En l'absence de licence, le code peut être consulté,
-mais tous les droits restent réservés à l'auteur.
+No licence has been chosen for this repository yet. Without a licence, the code can be read, but all
+rights remain reserved by the author.

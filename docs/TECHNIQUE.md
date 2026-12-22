@@ -1,7 +1,9 @@
 # SandPandaAnalytics — annexe technique
 
+*[English version](TECHNICAL.md)*
+
 Ce document décrit les données lues, les calculs et les fichiers produits par SandPandaAnalytics
-(branche `main`). Pour une présentation générale, voir le [README](../README.md).
+(branche `main`). Pour une présentation générale, voir le [README](../README.fr.md).
 
 Toutes les grandeurs sont en unités SI.
 
